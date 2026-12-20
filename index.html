@@ -4,68 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TomBombaclaaaat · DJ</title>
-<meta name="claude:search" content="A one-page DJ website for TomBombaclaaaat, an open-format DJ rooted in reggae, dancehall and hip-hop. It shows the DJ's sound, genres, setup and record collection on a dark sound-system poster in green, gold and red. Also called a DJ bio, EPK or press page.">
+<meta name="claude:search" content="A DJ website for TomBombaclaaaat, an open-format DJ rooted in reggae, dancehall and hip-hop who plays Serato and vinyl. It shows the sound, how a set moves, the record crates and a contact link, on a dark sound-system poster in green, gold and red. Also called a DJ bio, EPK or press kit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c1a12;--ink:#f3efe2;--gold:#f2c230;--red:#d8352a;--green:#1f7a43;--mute:#b9c2b4}
+:root{color-scheme:dark;--bg:#0b1710;--bg2:#10231a;--card:#16301f;--ink:#f3efe2;--mute:#b9c2b4;--gold:#f2c230;--red:#d8352a;--green:#1f7a43}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--gold)}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(16px,calc((100% - 1240px)/2))}
+.wrap{padding-inline:max(16px,calc((100% - 1240px)/2))}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,23,16,.92);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid #1f3a2a}
 nav b{font:24px Anton,Impact,sans-serif;letter-spacing:.02em}
-nav div{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none}
-header{position:relative;padding:40px max(16px,calc((100% - 1240px)/2)) 56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-@media(max-width:820px){header{grid-template-columns:1fr}}
-h1{font:clamp(34px,5.6vw,76px)/1 Anton,Impact,sans-serif;margin:0 0 14px;overflow-wrap:anywhere}
-header p{font-size:19px;max-width:34em;color:var(--mute)}
-.stripe{height:14px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--gold) 33.3% 66.6%,var(--red) 66.6%)}
-svg{width:100%;height:auto;display:block}
-section{padding:56px max(16px,calc((100% - 1240px)/2))}
-section:nth-of-type(even){background:#10241a}
-h2{font:clamp(32px,5vw,48px)/1.05 Anton,Impact,sans-serif;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#16301f;border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
-.card p{margin:0;color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:10px}
-.tags span{border:2px solid var(--gold);border-radius:99px;padding:6px 14px;font-weight:600}
-footer{padding:28px max(16px,calc((100% - 1240px)/2));color:var(--mute);font-size:14px;border-top:1px solid #234030}
-@media(prefers-reduced-motion:no-preference){.cone{animation:pulse 1.6s ease-in-out infinite;transform-origin:center}@keyframes pulse{50%{transform:scale(1.04)}}}
+nav div{display:flex;gap:20px;flex-wrap:wrap}nav div a{color:var(--ink);text-decoration:none;font-weight:600}nav div a:hover{color:var(--gold)}
+.stripe{height:12px;background:linear-gradient(90deg,var(--green) 0 33.3%,var(--gold) 33.3% 66.6%,var(--red) 66.6%)}
+header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:64px 72px;background:radial-gradient(circle at 78% 50%,#1b3d28 0,transparent 55%)}
+@media(max-width:860px){header{grid-template-columns:1fr;padding-block:40px}}
+.kicker{color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font:clamp(38px,5.4vw,80px)/.95 Anton,Impact,sans-serif;margin:0 0 18px;overflow-wrap:anywhere}
+header p.lead{font-size:20px;color:var(--mute);max-width:32em;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--gold);color:#14120a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+header svg{width:100%;max-width:520px;justify-self:center;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1f3a2a}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--bg2);padding:26px 20px}
+.stats b{display:block;font:clamp(36px,5vw,56px)/1 Anton,Impact,sans-serif;color:var(--gold)}
+.stats span{color:var(--mute)}
+section{padding-block:72px}
+section.alt{background:var(--bg2)}
+h2{font:clamp(34px,5vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 10px}
+.sub{color:var(--mute);max-width:44em;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:22px;border-top:5px solid var(--c,var(--gold))}
+.card h3{margin:0 0 6px;font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
+.flow div{padding:22px 20px;border-left:4px solid var(--c);background:linear-gradient(90deg,rgba(255,255,255,.04),transparent)}
+.flow b{display:block;font:24px Anton,Impact,sans-serif;color:var(--c)}
+.flow span{color:var(--mute);font-size:15px}
+.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.lp{aspect-ratio:1;border-radius:6px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lp::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-30%;top:15%;background:repeating-radial-gradient(#111 0 3px,#1c1c1c 3px 5px);box-shadow:0 0 0 2px rgba(0,0,0,.3)}
+.lp small{font-weight:700;font-size:12px;opacity:.85;position:relative;z-index:1}
+.lp strong{font-size:17px;line-height:1.2;position:relative;z-index:1;max-width:75%}
+.lp em{font-style:normal;font-size:14px;opacity:.9;position:relative;z-index:1;max-width:75%}
+.dividers{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dividers span{border:2px solid var(--gold);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.contact .box{background:var(--card);border-radius:14px;padding:28px}
+.contact .box p{margin:0 0 14px;color:var(--mute)}
+footer{padding-block:28px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:no-preference){.cone{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.05)}}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav><b>TOMBOMBACLAAAAT</b><div><a href="#sound">Sound</a><a href="#setup">Setup</a><a href="#crates">Crates</a></div></nav>
-<div class="stripe"></div>
-<header>
+<nav class="wrap"><b>TOMBOMBACLAAAAT</b><div><a href="#sound">Sound</a><a href="#sets">Sets</a><a href="#crates">Crates</a><a href="#contact">Contact</a></div></nav>
+<header class="wrap">
   <div>
+    <p class="kicker">Open-format DJ · Serato + vinyl</p>
     <h1>TomBombaclaaaat</h1>
-    <p>Open-format DJ rooted in reggae, dancehall and hip-hop. Sets move from roots and rub-a-dub to modern dancehall, boom bap, house and amapiano, always blended, always on beat.</p>
+    <p class="lead">Rooted in reggae, dancehall and hip-hop. Sets travel from roots and rub-a-dub to modern dancehall, boom bap, funk, house and amapiano: every change blended, every blend on the beat.</p>
+    <div class="btns"><a class="btn" href="https://www.instagram.com/tombombaclaaaat/">Instagram @tombombaclaaaat</a><a class="btn ghost" href="#crates">Dig the crates</a></div>
   </div>
-  <svg viewBox="0 0 400 300" role="img" aria-label="A sound system speaker stack">
-    <rect x="70" y="20" width="260" height="270" rx="10" fill="#16301f" stroke="#f2c230" stroke-width="4"/>
-    <g class="cone"><circle cx="200" cy="200" r="70" fill="#0c1a12" stroke="#f2c230" stroke-width="6"/><circle cx="200" cy="200" r="38" fill="#1f7a43"/><circle cx="200" cy="200" r="14" fill="#d8352a"/></g>
-    <circle cx="140" cy="75" r="30" fill="#0c1a12" stroke="#f2c230" stroke-width="4"/><circle cx="140" cy="75" r="12" fill="#d8352a"/>
-    <circle cx="260" cy="75" r="30" fill="#0c1a12" stroke="#f2c230" stroke-width="4"/><circle cx="260" cy="75" r="12" fill="#d8352a"/>
+  <svg viewBox="0 0 420 380" role="img" aria-label="Two turntables and a mixer in front of a sound system speaker stack">
+    <rect x="90" y="10" width="240" height="230" rx="10" fill="#16301f" stroke="#f2c230" stroke-width="4"/>
+    <circle cx="150" cy="60" r="28" fill="#0b1710" stroke="#f2c230" stroke-width="4"/><circle cx="150" cy="60" r="11" fill="#d8352a"/>
+    <circle cx="270" cy="60" r="28" fill="#0b1710" stroke="#f2c230" stroke-width="4"/><circle cx="270" cy="60" r="11" fill="#d8352a"/>
+    <g class="cone"><circle cx="210" cy="160" r="62" fill="#0b1710" stroke="#f2c230" stroke-width="6"/><circle cx="210" cy="160" r="34" fill="#1f7a43"/><circle cx="210" cy="160" r="12" fill="#d8352a"/></g>
+    <rect x="10" y="250" width="400" height="110" rx="12" fill="#1b1b1b" stroke="#333" stroke-width="3"/>
+    <circle cx="95" cy="305" r="44" fill="#111"/><circle cx="95" cy="305" r="16" fill="#d8352a"/><circle cx="95" cy="305" r="3" fill="#eee"/>
+    <circle cx="325" cy="305" r="44" fill="#111"/><circle cx="325" cy="305" r="16" fill="#1f7a43"/><circle cx="325" cy="305" r="3" fill="#eee"/>
+    <rect x="170" y="268" width="80" height="76" rx="6" fill="#262626"/>
+    <rect x="186" y="280" width="6" height="36" rx="3" fill="#555"/><rect x="183" y="292" width="12" height="7" rx="2" fill="#f2c230"/>
+    <rect x="228" y="280" width="6" height="36" rx="3" fill="#555"/><rect x="225" y="300" width="12" height="7" rx="2" fill="#f2c230"/>
+    <rect x="190" y="328" width="40" height="5" rx="2" fill="#555"/><rect x="205" y="325" width="10" height="11" rx="2" fill="#f3efe2"/>
   </svg>
 </header>
 <div class="stripe"></div>
-<section id="sound">
+<div class="stats wrap" style="padding-inline:0">
+  <div><b>235</b><span>records on vinyl</span></div>
+  <div><b>13</b><span>crates, sorted by genre</span></div>
+  <div><b>19,000+</b><span>beat-gridded DJ edits</span></div>
+  <div><b>10+</b><span>genres in rotation</span></div>
+</div>
+
+<section id="sound" class="wrap">
   <h2>The sound</h2>
-  <div class="tags"><span>Roots reggae</span><span>Dancehall</span><span>Hip-hop</span><span>Funk &amp; soul</span><span>House</span><span>Amapiano</span><span>Afrobeats</span><span>Jazz</span><span>Electronic</span><span>World music</span></div>
+  <p class="sub">Open format, with Jamaica at the centre. Originals first, clean versions when the room needs them.</p>
+  <div class="grid" id="genres"></div>
 </section>
-<section id="setup">
-  <h2>Setup</h2>
-  <div class="grid">
-    <div class="card"><h3>Serato DJ</h3><p>Digital sets on Serato, with a beat-gridded library of DJ edits: originals first, clean versions on request.</p></div>
-    <div class="card"><h3>Vinyl</h3><p>A growing record collection sorted by genre, from dancehall and ska to electronic.</p></div>
-    <div class="card"><h3>Seamless mixing</h3><p>Every change is blended; genre moves go through a bridge record so the floor never stops.</p></div>
+
+<section id="sets" class="alt wrap">
+  <h2>How a set moves</h2>
+  <p class="sub">No hard cuts between worlds. Every genre change finishes the record, crosses a bridge tune and lands somewhere that makes sense.</p>
+  <div class="flow" id="flow"></div>
+</section>
+
+<section id="crates" class="wrap">
+  <h2>From the crates</h2>
+  <p class="sub">A few records from the vinyl shelf.</p>
+  <div class="crates" id="lps"></div>
+  <div class="dividers" id="dividers"></div>
+</section>
+
+<section id="contact" class="alt wrap">
+  <div class="contact">
+    <div><h2>Book a set</h2><p class="sub" style="margin:0">Want a set? Send a message on Instagram with the date, the place and the vibe.</p></div>
+    <div class="box"><p>Instagram</p><a class="btn" href="https://www.instagram.com/tombombaclaaaat/">@tombombaclaaaat</a></div>
   </div>
 </section>
-<section id="crates">
-  <h2>Crates</h2>
-  <p>Selections are built around the room: classic records people know, deep cuts collectors love, and new music from around the world.</p>
-</section>
-<footer>TomBombaclaaaat · DJ</footer>
+<div class="stripe"></div>
+<footer class="wrap"><span>TomBombaclaaaat · DJ</span><span>Serato + vinyl</span></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const genres=[
+ ["Roots reggae & dub","Studio One to King Tubby: one-drop, steppers and heavy bass.","#1f7a43"],
+ ["Dancehall","Early digital riddims through to today's Kingston sound.","#f2c230"],
+ ["Hip-hop","Golden-age boom bap next to new records, dirty edits first.","#d8352a"],
+ ["Funk, soul & disco","Breaks and grooves that bridge everything else.","#f2c230"],
+ ["House & amapiano","Four-on-the-floor and log drums for the late part of the night.","#1f7a43"],
+ ["Afrobeats & world","Afrobeat, highlife, Latin and more from around the globe.","#d8352a"],
+ ["Jazz","Spiritual and fusion records for warm-ups and slow moments.","#f2c230"],
+ ["Electronic","Downtempo, bass music and French touch.","#1f7a43"]];
+document.getElementById("genres").innerHTML=genres.map(([t,d,c])=>`<div class="card" style="--c:${c}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+const flow=[["Warm-up","Roots, dub and jazz at a low tempo","#4cc17a"],["Build","Rub-a-dub into dancehall","#f2c230"],["Peak","Hip-hop and modern dancehall","#d8352a"],["Lift","Funk and disco into house and amapiano","#f2c230"],["Close","Back home to roots","#4cc17a"]];
+document.getElementById("flow").innerHTML=flow.map(([t,d,c])=>`<div style="--c:${c}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+const lps=[
+ ["Augustus Pablo","Rockers Meets King Tubbys in a Firehouse","Dub","#1f7a43"],
+ ["Black Uhuru","Anthem","Roots reggae","#b32a20"],
+ ["Capleton","Jah Jah City","Dancehall","#c79a12"],
+ ["Ninjaman","Superstar","Dancehall","#1f5f7a"],
+ ["The Notorious B.I.G.","Ready to Die","Hip-hop classics","#3a3a3a"],
+ ["Busta Rhymes","When Disaster Strikes","Hip-hop classics","#7a1f5f"],
+ ["Anderson .Paak","Malibu","Hip-hop modern","#c25a1f"],
+ ["Miles Davis","Bitches Brew","Jazz","#2b4a7a"],
+ ["McCoy Tyner","Expansions","Jazz","#5a6b2a"],
+ ["Curtis Mayfield","Never Say You Can't Survive","Funk & soul","#8a3a1f"],
+ ["Hugh Masekela","24 Karat Hits","World","#a07a10"],
+ ["Daft Punk","Discovery","Electronic","#1f3f8a"]];
+document.getElementById("lps").innerHTML=lps.map(([a,t,g,c])=>`<div class="lp" style="background:${c}"><small>${esc(g)}</small><div><strong>${esc(t)}</strong><br><em>${esc(a)}</em></div></div>`).join("");
+const divs=["Roots Reggae","Dub","Dancehall","Hip Hop Classics","Hip Hop Modern","Funk, Soul & Disco","Jazz","Electronic","Folk, Country & World","Blues & Blues Rock","Classic Rock","Psychedelic & Prog","Alt, Punk & Hard Rock"];
+document.getElementById("dividers").innerHTML=divs.map(d=>`<span>${esc(d)}</span>`).join("");
+}
+</script>
 </body>
 </html>
